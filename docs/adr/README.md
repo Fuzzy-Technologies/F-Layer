@@ -40,6 +40,7 @@ Use [0000-template.md](0000-template.md) as the starting point.
 | [ADR 0013](0013-static-site-profile.md)                 | Bounded static site deployment profile                              |
 | [ADR 0014](0014-scoped-releases-and-changelog.md)       | Milestone-scoped releases and human-readable changelogs             |
 | [ADR 0015](0015-accountable-ai-translation-review.md)   | Explicit source-bound AI translation review                         |
+| [ADR 0025](0025-documentation-locales.md)               | Canonical English documentation and reviewed Russian adaptation     |
 
 Release history and the human-readable changelog follow
 [ADR 0014](0014-scoped-releases-and-changelog.md).

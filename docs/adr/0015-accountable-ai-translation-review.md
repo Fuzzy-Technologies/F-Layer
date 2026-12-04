@@ -5,6 +5,10 @@
 - Accepted through owner-reviewed [PR #66](https://github.com/Fuzzy-Technologies/F-Layer/pull/66)
 - Related: [Task #27](https://github.com/Fuzzy-Technologies/F-Layer/issues/27), [Feature #8](https://github.com/Fuzzy-Technologies/F-Layer/issues/8)
 
+The review authority and hash requirements below still apply.
+[ADR 0025](0025-documentation-locales.md) sets the active locale scope starting
+with release 2.1.
+
 ## Context
 
 ADR 0004 adopted human-only translation approval. The owner subsequently asked

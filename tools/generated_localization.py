@@ -19,7 +19,8 @@ from tools import documentation_coverage as documentationCoverage
 from tools.locale_documentation import CanonicalHash, CanonicalUnit, _AuthoredUnits, _NodeUnit
 
 CATALOG_ROOT = "docs/i18n/generated"
-LOCALES = ("ru", "zh-CN")
+# Material copies this plugin even when the retired locale is absent from both search indexes.
+RETIRED_SEARCH_ASSET = Path("assets/javascripts/lunr/min/lunr.zh.min.js")
 CODE_FENCE = re.compile(r"(?ms)^(`{3,}|~{3,})[^\n]*\n.*?^\1[ \t]*$")
 
 
@@ -247,16 +248,16 @@ def LoadTranslations(
     """Read tracked catalogs and reject duplicates, unknown source IDs, or forged reviews."""
 
     root = projectRoot / CATALOG_ROOT
-    results: dict[str, dict[str, ReviewedTranslation]] = {locale: {} for locale in LOCALES}
+    project = tomllib.loads((projectRoot / "docs/i18n/project.toml").read_text(encoding="utf-8"))
+    results: dict[str, dict[str, ReviewedTranslation]] = {locale: {} for locale in project["locales"][1:]}
 
     if not root.exists():
         return results
 
-    project = tomllib.loads((projectRoot / "docs/i18n/project.toml").read_text(encoding="utf-8"))
     reviewerTypes = project.get("reviewerTypes", ["human"])
     tracked = set(documentationCoverage.TrackedFiles(projectRoot))
 
-    for locale in LOCALES:
+    for locale in results:
         for path in sorted((root / locale).rglob("*.toml")):
             if (path.is_symlink() or not path.resolve().is_relative_to(root.resolve())
                     or path.relative_to(projectRoot).as_posix() not in tracked):
@@ -325,9 +326,8 @@ def TranslationStates(
 ) -> dict[str, dict[str, str]]:
     """Report every discovered source independently of available catalog records."""
 
-    return {identifier: {locale: translations[locale][identifier].state
-                         if identifier in translations[locale] else "missing"
-                         for locale in LOCALES} for identifier in units}
+    return {identifier: {locale: records[identifier].state if identifier in records else "missing"
+                         for locale, records in translations.items()} for identifier in units}
 
 
 def RequireComplete(states: Mapping[str, Mapping[str, str]]) -> None:
@@ -455,8 +455,7 @@ def WriteApiTemplates(projectRoot: Path, buildRoot: Path, locale: str) -> Path:
         raise ValueError("API interface translations do not match the pinned handler's label inventory")
 
     root = buildRoot / "locale-templates" / locale
-    language = "zh" if locale == "zh-CN" else locale
-    destination = root / "python/material/languages" / f"{language}.html.jinja"
+    destination = root / "python/material/languages" / f"{locale}.html.jinja"
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text("{% macro t(key) %}{{ " + json.dumps(labels, ensure_ascii=False)
                            + "[key] }}{% endmacro %}\n", encoding="utf-8")

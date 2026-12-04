@@ -5,6 +5,9 @@
 - Task: [#33](https://github.com/Fuzzy-Technologies/F-Layer/issues/33)
 - Related rollout: [#27](https://github.com/Fuzzy-Technologies/F-Layer/issues/27)
 
+The original rollout below records its locale scope at acceptance.
+[ADR 0025](0025-documentation-locales.md) defines the current locale policy.
+
 ## Context
 
 F-Layer needs documentation from its first implementation wave. FuzzyRoutines

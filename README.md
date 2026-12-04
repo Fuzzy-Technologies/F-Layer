@@ -17,7 +17,6 @@ you pay the cloud provider for resources and traffic.
 [Documentation](https://fuzzy-technologies.github.io/F-Layer/) ·
 [English](https://fuzzy-technologies.github.io/F-Layer/en/) ·
 [Русский](https://fuzzy-technologies.github.io/F-Layer/ru/) ·
-[简体中文](https://fuzzy-technologies.github.io/F-Layer/zh-CN/) ·
 [Releases](https://github.com/Fuzzy-Technologies/F-Layer/releases)
 
 ## What you get

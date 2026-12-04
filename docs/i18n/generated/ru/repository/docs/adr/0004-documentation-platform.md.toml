@@ -8,6 +8,9 @@ body = '''
 - Задача: [#33](https://github.com/Fuzzy-Technologies/F-Layer/issues/33)
 - Связанное внедрение: [#27](https://github.com/Fuzzy-Technologies/F-Layer/issues/27)
 
+Ниже указан набор языков, утверждённый при первом внедрении.
+Действующую политику определяет [ADR 0025](0025-documentation-locales.md).
+
 ## Контекст
 
 Документация нужна F-Layer с первой волны реализации. В FuzzyRoutines уже есть общий подход Fuzzy Technologies к генерации API, фирменному оформлению, связи переводов с исходниками, достоверному статусу проверки и безопасной публикации. Ещё один стек документации создал бы лишнюю работу по сопровождению.
@@ -36,9 +39,9 @@ body = '''
 
 Решение вводит новые маршруты документации без изменения публичного Python API. Обновляемый справочник отражает раннюю стадию разработки. Маршруты стабильных версий появятся только после выпуска соответствующих стабильных артефактов.
 '''
-sourceHash = "sha256:32cdc7cdf1a057c170b088874723bc375154bf1bf945f5c7692c8703b7e5acd2"
-reviewedTranslationHash = "sha256:bc146d63c7aa831712839772b4691285469ba866d5c3ddca3fbcc4316270cb50"
+sourceHash = "sha256:3c5d7db5e2b2b83954b6dfd6fe92eea680c56d490a062f3c490651e93bd41ec0"
+reviewedTranslationHash = "sha256:76ff5bd8af8c3d982f7a828576c1176fdd68044e9de77ff2610bc9f7afdbdf0f"
 reviewer = "AIna-Dev"
 reviewerType = "ai"
-reviewedAt = "2026-10-09T07:48:24.891591+00:00"
+reviewedAt = "2026-12-04T10:10:19Z"
 reviewRoles = ["editorial", "technical"]

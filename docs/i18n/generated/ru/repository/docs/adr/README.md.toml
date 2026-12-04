@@ -1,10 +1,10 @@
 schemaVersion = 1
 sourcePath = "docs/adr/README.md"
-sourceHash = "sha256:5d4df685006e510cd112bc02acffaa1ee1034ca0c0cbbffed7ccdb5d6f18e565"
-reviewedTranslationHash = "sha256:8e67fc593e27af36ed27f7d016c85722c178047f008fe17bcb5d6cc4b98ccf01"
-reviewer = "Codex"
+sourceHash = "sha256:90bedf9163fc5d0599fe94ef3ae140302b8ba8184bdebb2eb1bc48a9208d012f"
+reviewedTranslationHash = "sha256:90fd2ea67710df50eb87c0701dcd5d3c18fe5a819cd0737df04c2c91f25fba16"
+reviewer = "AIna-Dev"
 reviewerType = "ai"
-reviewedAt = "2026-11-06T21:24:36.152884Z"
+reviewedAt = "2026-12-04T10:10:19Z"
 reviewRoles = ["editorial", "technical"]
 body = '''# Архитектурные решения
 
@@ -48,6 +48,7 @@ F-Layer ведёт записи архитектурных решений (ADR),
 | [ADR 0013](0013-static-site-profile.md)                 | Ограниченный профиль развёртывания статического сайта                                  |
 | [ADR 0014](0014-scoped-releases-and-changelog.md)       | Релизы по майлстоунам и понятные описания изменений                                    |
 | [ADR 0015](0015-accountable-ai-translation-review.md)   | Явная проверка перевода ИИ с привязкой к исходному тексту                              |
+| [ADR 0025](0025-documentation-locales.md)               | Английский оригинал документации и проверенная русская адаптация                        |
 
 История релизов и понятный пользователю changelog следуют [ADR 0014](0014-scoped-releases-and-changelog.md).
 

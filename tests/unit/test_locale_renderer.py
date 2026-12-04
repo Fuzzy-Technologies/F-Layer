@@ -74,7 +74,7 @@ def test_RefreshingCanonicalHashCannotHideStaleDraft(localeProject: Path) -> Non
     registry.write_text(content)
     report = ValidateLocales(localeProject)
 
-    assert report.states[record["id"]] == {"ru": "stale", "zh-CN": "stale"}
+    assert report.states[record["id"]] == {"ru": "stale"}
     assert any("set state=stale" in item for item in report.diagnostics)
 
     section = re.search(r'\[\[units\]\]\nid = "page:guide.cli".*?(?=\n\[\[units\]\]|\Z)',
@@ -112,12 +112,7 @@ def test_LocalizedConfigPreservesEnvironmentTagAndExactRoutes(tmp_path: Path) ->
     assert '"flayer": "api/flayer.md"' in localized
     assert "!ENV FLAYER_INSTALLED_PACKAGES" in localized
     assert "site_url: https://example.com/ru/" in localized
-
-    chinese = localeRenderer.LocalizeConfig(config, "zh-CN", tmp_path / "zh-CN",
-                                            tmp_path / "chinese-site", {}, "https://example.com")
-
-    assert "  language: zh\n" in chinese, "Material uses zh for Simplified Chinese UI templates"
-    assert "site_url: https://example.com/zh-CN/" in chinese
+    assert "  language: ru\n" in localized
 
 
 def test_PreparedPagesRetainApprovedProvenanceAndFallbackNotices(localeProject: Path) -> None:
@@ -225,13 +220,10 @@ def test_LocalizedExamplesRemainExactCanonicalCode() -> None:
 
     for canonicalPath in (PROJECT_ROOT / "docs/site/content/en/guide").glob("*.md"):
         canonicalBlocks = re.findall(r"^```.*?^```", canonicalPath.read_text(), re.MULTILINE | re.DOTALL)
+        localizedPath = PROJECT_ROOT / "docs/site/content/ru/guide" / canonicalPath.name
+        translatedBlocks = re.findall(r"^```.*?^```", localizedPath.read_text(), re.MULTILINE | re.DOTALL)
 
-        for locale in ("ru", "zh-CN"):
-            localizedPath = PROJECT_ROOT / "docs/site/content" / locale / "guide" / canonicalPath.name
-            translatedBlocks = re.findall(r"^```.*?^```", localizedPath.read_text(),
-                                           re.MULTILINE | re.DOTALL)
-
-            assert translatedBlocks == canonicalBlocks, "Code examples must preserve canonical contracts"
+        assert translatedBlocks == canonicalBlocks, "Code examples must preserve canonical contracts"
 
 
 def test_RendererRejectsUnownedBuildRoot(localeProject: Path, tmp_path: Path) -> None:
@@ -254,9 +246,8 @@ def test_FallbackLinksPreserveLocalizedLabelsAndCanonicalAnchors(tmp_path: Path)
     ), "Locale routing must preserve labels, fragments, and existing generated fallback targets"
 
 
-@pytest.mark.parametrize("locale", ["ru", "zh-CN"])
 def test_PreparedAuthoredPagesRouteRepositoryGuidesWithinTheirLocale(
-    localeProject: Path, locale: str,
+    localeProject: Path,
 ) -> None:
     """Root and nested authored overlays resolve their real source links into local generated pages."""
 
@@ -266,8 +257,8 @@ def test_PreparedAuthoredPagesRouteRepositoryGuidesWithinTheirLocale(
     buildRoot = localeProject / "_build/api-reference"
     shutil.copytree(localeProject / "docs/site/content/en", buildRoot / "content/en")
     contentRoot, _ = localeRenderer._PrepareLocale(
-        localeProject, buildRoot, locale, project, registry, ValidateLocales(localeProject).states,
-        notices[locale], "https://fuzzy-technologies.github.io/F-Layer",
+        localeProject, buildRoot, "ru", project, registry, ValidateLocales(localeProject).states,
+        notices["ru"], "https://fuzzy-technologies.github.io/F-Layer",
     )
     destinations = {
         "architecture.md": ["repository/docs/architecture/reference.md",
@@ -286,7 +277,7 @@ def test_PreparedAuthoredPagesRouteRepositoryGuidesWithinTheirLocale(
         body = rendered.read_text()
 
         for target in targets:
-            assert f"]({target})" in body, f"{locale}/{source} lost local destination {target}"
+            assert f"]({target})" in body, f"ru/{source} lost local destination {target}"
             assert (rendered.parent / target).resolve().is_relative_to(contentRoot)
 
 

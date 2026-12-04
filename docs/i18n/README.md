@@ -1,7 +1,8 @@
 # Localization review contract
 
-English remains canonical. Russian (`ru`) and Simplified Chinese (`zh-CN`)
-translations require editorial and technical review. The owner authorized AIna-Dev
+English (`en`) is canonical and the default. Russian (`ru`) is the supported
+adaptation and requires editorial and technical review. [ADR 0025](../adr/0025-documentation-locales.md)
+sets the active locale and redirect policy. The owner authorized AIna-Dev
 to record attributable AI reviews under [ADR 0015](../adr/0015-accountable-ai-translation-review.md).
 Reviewed pages open without a visible review notice. Missing or stale translations
 show the current English source and their actual status. Approval and successful
@@ -86,9 +87,9 @@ states for the exact commit. Review alone does not imply deployment: publication
 requires a successful Pages deployment of the promoted master commit.
 The stable release gate also requires a closed milestone with zero open items.
 
-For release 2.0 and later, the documentation builder rejects any rendered narrative
-page without current complete review in both languages. Earlier stabilization
-branches can request the same check explicitly:
+For package versions 2.0 and later, this builder requires current, complete
+review of Russian authored pages and generated documentation. The same check
+can be requested explicitly:
 
 ```bash
 python -m tools.build_locale_sites --require-complete-translations

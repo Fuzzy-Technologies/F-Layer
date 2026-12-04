@@ -212,8 +212,7 @@ def CheckApiCoverage(siteRoot: Path, modules: Sequence[ModuleContract]) -> tuple
         if expectedSource not in page.targets:
             diagnostics.append(f"Missing develop source link: {module.name}")
 
-    for name in ("en/index.html", "en/objects.inv", "en/search/search_index.json",
-                 "ru/index.html", "zh-CN/index.html"):
+    for name in ("en/index.html", "en/objects.inv", "en/search/search_index.json", "ru/index.html"):
         if not (siteRoot / name).is_file():
             diagnostics.append(f"Missing generated site artifact: {name}")
 

@@ -1,10 +1,10 @@
 schemaVersion = 1
 sourcePath = "docs/adr/0015-accountable-ai-translation-review.md"
-sourceHash = "sha256:cef6392e51b1b185a245f58c9895e4640052f9fe2910cdc5668a2ebbbb3972fe"
-reviewedTranslationHash = "sha256:9d0a3ae9c0af8c55cddd1b8bcc848b74d76eaba88c332bb642223c210159a62b"
+sourceHash = "sha256:73acf64f961881a03aa805b45296a5831434dc2416c8d57710a689700c3532f3"
+reviewedTranslationHash = "sha256:dfc711b73a64c732a7f3306fc6fc4bb085b5692ade9124df4d1272bce95649dd"
 reviewer = "AIna-Dev"
 reviewerType = "ai"
-reviewedAt = "2026-10-09T07:58:01.337961+00:00"
+reviewedAt = "2026-12-04T10:10:19Z"
 reviewRoles = ["editorial", "technical"]
 body = '''
 # ADR 0015: Явная проверка перевода ИИ с привязкой к исходному тексту
@@ -13,6 +13,10 @@ body = '''
 - Дата: 2026-10-09
 - Принято в проверенном владельцем [PR #66](https://github.com/Fuzzy-Technologies/F-Layer/pull/66)
 - Связано с [задачей #27](https://github.com/Fuzzy-Technologies/F-Layer/issues/27) и [фичей #8](https://github.com/Fuzzy-Technologies/F-Layer/issues/8)
+
+Приведённые ниже требования к полномочиям проверяющих и хешам действуют и сейчас.
+Набор поддерживаемых языков начиная с релиза 2.1 определяет
+[ADR 0025](0025-documentation-locales.md).
 
 ## Контекст
 

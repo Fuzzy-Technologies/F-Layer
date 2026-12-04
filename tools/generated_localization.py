@@ -19,6 +19,8 @@ from tools import documentation_coverage as documentationCoverage
 from tools.locale_documentation import CanonicalHash, CanonicalUnit, _AuthoredUnits, _NodeUnit
 
 CATALOG_ROOT = "docs/i18n/generated"
+# Material copies this plugin even when the retired locale is absent from both search indexes.
+RETIRED_SEARCH_ASSET = Path("assets/javascripts/lunr/min/lunr.zh.min.js")
 CODE_FENCE = re.compile(r"(?ms)^(`{3,}|~{3,})[^\n]*\n.*?^\1[ \t]*$")
 
 

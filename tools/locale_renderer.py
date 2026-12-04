@@ -365,6 +365,7 @@ def RenderLocaleSites(
         if process.returncode:
             raise RuntimeError(f"Strict locale build failed: {locale}\n{process.stdout}{process.stderr}")
 
+        (stagedRoot / generatedLocalization.RETIRED_SEARCH_ASSET).unlink(missing_ok=True)
         VerifyRenderedLocale(buildRoot / "rendered-locales", locale, pages)
         generatedLocalization.VerifyApiProse(buildRoot / "rendered-locales", locale,
                                               generatedUnits, generatedTranslations[locale])

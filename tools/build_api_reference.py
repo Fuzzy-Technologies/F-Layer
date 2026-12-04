@@ -551,6 +551,7 @@ def BuildReference(environmentPython: Path | None = None) -> tuple[Path, dict[st
     RunCommand([environmentPython, "-m", "mkdocs", "build", "--strict", "--config-file",
                 configPath], cwd=BUILD_ROOT, environment=environment)
     siteRoot = AssembleSite(BUILD_ROOT)
+    (siteRoot / "en" / generatedLocalization.RETIRED_SEARCH_ASSET).unlink(missing_ok=True)
     WriteLocaleFallbacks(siteRoot)
     WriteLegacyRedirects(siteRoot, PROJECT_ROOT / "docs/site/redirects.toml")
     diagnostics = documentationGates.CheckAll(PROJECT_ROOT, siteRoot, modules)

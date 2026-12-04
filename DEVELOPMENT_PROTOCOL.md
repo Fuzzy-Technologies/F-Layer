@@ -176,7 +176,7 @@ Use:
 - `docs/architecture/` for architecture;
 - `docs/adr/` for decisions;
 - `docs/development/` for engineering guidance;
-- future localized documentation for EN/RU/ZH user documentation.
+- [localization policy](docs/i18n/README.md) for canonical English documentation and reviewed Russian adaptations.
 
 Documentation must distinguish implemented behavior from roadmap direction.
 

@@ -8,6 +8,7 @@ import hashlib
 import html
 import json
 import os
+import posixpath
 import re
 import shutil
 import subprocess
@@ -421,7 +422,7 @@ def WriteLocaleFallbacks(siteRoot: Path) -> None:
             f'<h1>{html.escape(title)}</h1><p>{html.escape(body)}</p>'
             '<p>Translation status: <strong>missing</strong>. No approved translation is claimed.</p>'
             '<nav aria-label="Languages"><a href="../en/">English documentation</a>'
-            '<a href="../ru/">Russian</a><a href="../zh-CN/">Simplified Chinese</a></nav>'
+            '<a href="../ru/">Russian</a></nav>'
             '</main></body></html>\n'
         )
         (pageRoot / "index.html").write_text(page, encoding="utf-8")
@@ -434,6 +435,48 @@ def WriteLocaleFallbacks(siteRoot: Path) -> None:
         '<a href="en/">Open F-Layer documentation</a></body></html>\n', encoding="utf-8",
     )
     (siteRoot / ".nojekyll").touch()
+
+
+def WriteLegacyRedirects(siteRoot: Path, manifestPath: Path) -> None:
+    """Keep the enumerated public paths reachable after retiring a locale."""
+
+    manifest = tomllib.loads(manifestPath.read_text(encoding="utf-8"))
+    prefix = manifest["retiredPrefix"]
+    routes = {route: route for route in manifest["samePage"]}
+    moved = manifest["moved"]
+
+    if not re.fullmatch(r"[a-zA-Z0-9-]+", prefix):
+        raise ValueError(f"Invalid retired route prefix: {prefix}")
+
+    if len(routes) != len(manifest["samePage"]) or routes.keys() & moved.keys():
+        raise ValueError("Duplicate legacy redirects")
+
+    legacyRoot = siteRoot / prefix
+    legacyRoot.mkdir()
+    routePattern = r"(?:[a-zA-Z0-9_-][a-zA-Z0-9_.-]*/)*"
+
+    for oldRoute, destination in (routes | moved).items():
+        targetRoute, separator, fragment = destination.partition("#")
+
+        if (not re.fullmatch(routePattern, oldRoute) or not re.fullmatch(routePattern, targetRoute)
+                or (separator and not re.fullmatch(r"[a-zA-Z0-9_-]+", fragment))):
+            raise ValueError(f"Invalid legacy redirect: {oldRoute} -> {destination}")
+
+        pageRoot = legacyRoot / oldRoute
+        relative = posixpath.relpath((siteRoot / "en" / targetRoute).as_posix(), pageRoot.as_posix())
+        href = html.escape(relative + "/" + separator + fragment)
+        pageRoot.mkdir(parents=True, exist_ok=True)
+        (pageRoot / "index.html").write_text(
+            '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            '<meta name="robots" content="noindex,follow">'
+            f'<meta http-equiv="refresh" content="0;url={href}">'
+            '<title>F-Layer documentation</title></head><body>'
+            f'<a id="destination" href="{href}">Open F-Layer documentation in English</a>'
+            '<script>const destination = new URL(document.getElementById("destination").href);'
+            'destination.search = location.search;'
+            'if (!destination.hash) destination.hash = location.hash;'
+            'location.replace(destination.href);</script></body></html>\n', encoding="utf-8",
+        )
 
 
 def InstallWheel(environmentPython: Path, wheelPath: Path, buildRoot: Path) -> Path:
@@ -509,6 +552,7 @@ def BuildReference(environmentPython: Path | None = None) -> tuple[Path, dict[st
                 configPath], cwd=BUILD_ROOT, environment=environment)
     siteRoot = AssembleSite(BUILD_ROOT)
     WriteLocaleFallbacks(siteRoot)
+    WriteLegacyRedirects(siteRoot, PROJECT_ROOT / "docs/site/redirects.toml")
     diagnostics = documentationGates.CheckAll(PROJECT_ROOT, siteRoot, modules)
 
     if diagnostics:

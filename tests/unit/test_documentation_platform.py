@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tomllib
 import xml.etree.ElementTree as elementTree
 from pathlib import Path
 
@@ -20,7 +21,22 @@ from tools.locale_documentation import CanonicalHash, CanonicalUnit, ValidateLoc
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
-@pytest.mark.parametrize("locale", ["en", "ru", "zh-CN"])
+def test_ActiveLocalesMatchLanguageLinks() -> None:
+    """Keep the rendered language selector and alternate metadata in sync with the locale policy."""
+
+    yaml = pytest.importorskip("yaml")
+    config = yaml.load((PROJECT_ROOT / "docs/site/mkdocs.yml").read_text(), Loader=yaml.BaseLoader)
+    project = tomllib.loads((PROJECT_ROOT / "docs/i18n/project.toml").read_text())
+
+    assert project["sourceLocale"] == config["theme"]["language"] == "en"
+    assert project["locales"] == ["en", "ru"]
+    assert [(entry["lang"], entry["link"]) for entry in config["extra"]["alternate"]] == [
+        ("en", f"{buildApiReference.PUBLIC_ROOT}/en/"),
+        ("ru", f"{buildApiReference.PUBLIC_ROOT}/ru/"),
+    ]
+
+
+@pytest.mark.parametrize("locale", ["en", "ru"])
 def test_OverviewCardsRenderMarkdownInsideHtml(locale: str) -> None:
     """Render the real landing cards so missing HTML Markdown support cannot regress."""
 
@@ -189,14 +205,14 @@ def test_DynamicApiUnitsAreExplicitlyMissing(
     buildRoot.mkdir(parents=True)
     monkeypatch.setattr(buildApiReference, "PROJECT_ROOT", localeProject)
     monkeypatch.setattr(generatedLocalization, "DiscoverGeneratedUnits", lambda root: {unit.identifier: unit})
-    monkeypatch.setattr(generatedLocalization, "LoadTranslations", lambda root, units: {"ru": {}, "zh-CN": {}})
+    monkeypatch.setattr(generatedLocalization, "LoadTranslations", lambda root, units: {"ru": {}})
     module = buildApiReference.ModuleSource(
         "flayer.state", localeProject / unit.sourcePath, unit.sourcePath, ("flayer.state.State",),
     )
     buildApiReference.WriteApiLocaleInventory((module,), buildRoot)
     report = json.loads((buildRoot / "api-locales.json").read_text(encoding="utf-8"))
 
-    assert report["states"] == {unit.identifier: {"ru": "missing", "zh-CN": "missing"}}
+    assert report["states"] == {unit.identifier: {"ru": "missing"}}
     assert report["sourceHashes"] == {unit.identifier: CanonicalHash(unit)}
 
 
@@ -284,13 +300,55 @@ def test_GeneratedApiNavigationPreservesAuthoredGuides(
 
 
 def test_LocaleFallbacksExposeMissingState(tmp_path: Path) -> None:
-    """Language routes announce missing reviews and link the canonical reference."""
+    """The root opens English and the Russian fallback exposes its actual review state."""
 
     buildApiReference.WriteLocaleFallbacks(tmp_path)
 
-    for locale in ("ru", "zh-CN"):
-        page = (tmp_path / locale / "index.html").read_text(encoding="utf-8")
+    assert 'content="0;url=en/"' in (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert {path.name for path in tmp_path.iterdir() if path.is_dir()} == {"ru"}
+    page = (tmp_path / "ru/index.html").read_text(encoding="utf-8")
+    assert 'lang="ru"' in page
+    assert "<strong>missing</strong>" in page
+    assert "../en/" in page
 
-        assert 'lang="' + locale + '"' in page
-        assert "<strong>missing</strong>" in page
-        assert '../en/' in page
+
+def test_LegacyRedirectsTargetOnlyListedEnglishPages(tmp_path: Path) -> None:
+    """Retired paths are noindex redirects that resolve to English pages and exact anchors."""
+
+    manifest = tmp_path / "redirects.toml"
+    manifest.write_text(
+        'retiredPrefix = "zh-CN"\nsamePage = ["", "api/modules/flayer/"]\n'
+        '[moved]\n"translation-status/" = "documentation/#language-and-review"\n',
+        encoding="utf-8",
+    )
+    siteRoot = tmp_path / "site"
+    targets = {
+        "index.html": "<h1>Overview</h1>",
+        "api/modules/flayer/index.html": "<h1>F-Layer</h1>",
+        "documentation/index.html": '<h1 id="language-and-review">Language and review</h1>',
+    }
+
+    for route, body in targets.items():
+        target = siteRoot / "en" / route
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(body, encoding="utf-8")
+
+    buildApiReference.WriteLegacyRedirects(siteRoot, manifest)
+
+    legacyRoot = siteRoot / "zh-CN"
+    expected = {
+        "index.html": "../en/",
+        "api/modules/flayer/index.html": "../../../../en/api/modules/flayer/",
+        "translation-status/index.html": "../../en/documentation/#language-and-review",
+    }
+    assert {path.relative_to(legacyRoot).as_posix() for path in legacyRoot.rglob("*")
+            if path.is_file()} == expected.keys()
+
+    for route, destination in expected.items():
+        page = (legacyRoot / route).read_text(encoding="utf-8")
+        assert '<html lang="en">' in page
+        assert 'name="robots" content="noindex,follow"' in page
+        assert f'content="0;url={destination}"' in page
+        assert f'href="{destination}"' in page
+
+    assert not documentationGates.CheckRenderedLinks(siteRoot)

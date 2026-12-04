@@ -36,10 +36,9 @@ state is determined from actual translations and review records.
 
 ## Language and review
 
-English is canonical. The authored Russian and Simplified Chinese pages have
-been checked against their English sources by AIna-Dev, as requested by the
-project owner. Reviewed pages open directly without a draft notice. Missing
-or outdated translations display the current English text with a fallback notice.
+English is canonical and the default. Russian is the reviewed adaptation.
+Reviewed pages open directly without a draft notice. Missing or outdated
+translations display the current English text with a fallback notice.
 This also applies to untranslated API pages and engineering references.
 
 Each translation records its stable unit ID, English source hash and path.
@@ -59,7 +58,7 @@ Pull requests and `develop` produce downloadable preview and evidence artifacts.
 Only a `push` event for the `master` branch may deploy the verified Pages
 artifact. Documentation publishing is separate from package publication.
 
-The public routes are `/F-Layer/en/`, `/F-Layer/ru/`, and `/F-Layer/zh-CN/`.
+The active documentation routes are `/F-Layer/en/` and `/F-Layer/ru/`.
 The root opens the English reference.
 
 [ADR 0004](https://github.com/Fuzzy-Technologies/F-Layer/blob/develop/docs/adr/0004-documentation-platform.md)

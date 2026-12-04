@@ -7,7 +7,7 @@
 - [`RELEASE_WORKFLOW.md`](RELEASE_WORKFLOW.md) — branch, release, and tag workflow;
 - [`i18n/`](i18n/project.toml) — stable English units, aligned terminology, and translation state.
 
-English is canonical. Reviewed Russian and Simplified Chinese pages are
+English is canonical and the default. Reviewed Russian adaptations are
 published alongside it. Missing or outdated translations display the current
 English source with a notice. Reviews identify their reviewer and bind both
 source and translation hashes; the project permits accountable AI review under

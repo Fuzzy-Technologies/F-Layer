@@ -27,14 +27,16 @@ registry. Actual translations and review records determine their locale states;
 generating a registry never creates a translation or a review.
 The copied validator retains the upstream hash, schema keys, and review semantics; internal identifiers follow house style.
 
-The multilingual wrapper renders approved RU/ZH pages without draft notices
+The locale wrapper renders approved Russian pages without draft notices
 and uses current English fallbacks for missing or outdated translations. It preserves the
 installed-wheel import guard and strict links/anchors, adds per-route reachability
 evidence, and never creates human approvals. Translation basis hashes prevent a
 canonical registry refresh from hiding outdated translations. See [the rollout contract](../i18n/README.md).
 
 PRs and `develop` upload preview artifacts. Only an approved `master` push
-can deploy Pages. Routes: `/F-Layer/en/`, `/F-Layer/ru/`, `/F-Layer/zh-CN/`.
+can deploy Pages. Routes are `/F-Layer/en/` and `/F-Layer/ru/`. The root opens
+English. The builder writes the redirects listed in `redirects.toml` after
+rendering English, outside the locale navigation, sitemap, and search index.
 Dependencies are separate from runtime metadata in `../requirements-api.txt`.
 
 ## Completeness evidence

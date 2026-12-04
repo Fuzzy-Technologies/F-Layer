@@ -28,27 +28,6 @@ reviewedAt = "2026-10-09T07:31:37Z"
 reviewedSourceHash = "sha256:5d6a97e054991df75bd7d964df247aa0e77b3fa70251866f4f8ec19f1cd24728"
 reviewedTranslationHash = "sha256:c45e81fbbec1ce55aaaf1727bba9c486ae0006230b1e9a0ed312965a42adece2"
 
-[units.translations.zh-CN]
-state = "approved"
-path = "docs/site/content/zh-CN/api/index.md"
-basedOnSourceHash = "sha256:5d6a97e054991df75bd7d964df247aa0e77b3fa70251866f4f8ec19f1cd24728"
-
-[[units.translations.zh-CN.reviews]]
-role = "editorial"
-reviewer = "AIna-Dev"
-reviewerType = "ai"
-reviewedAt = "2026-10-09T07:31:37Z"
-reviewedSourceHash = "sha256:5d6a97e054991df75bd7d964df247aa0e77b3fa70251866f4f8ec19f1cd24728"
-reviewedTranslationHash = "sha256:dabad3b189239f0a72d6ec60b0043b77436416226cbbdf3fb50e2c0c582f00f7"
-
-[[units.translations.zh-CN.reviews]]
-role = "technical"
-reviewer = "AIna-Dev"
-reviewerType = "ai"
-reviewedAt = "2026-10-09T07:31:37Z"
-reviewedSourceHash = "sha256:5d6a97e054991df75bd7d964df247aa0e77b3fa70251866f4f8ec19f1cd24728"
-reviewedTranslationHash = "sha256:dabad3b189239f0a72d6ec60b0043b77436416226cbbdf3fb50e2c0c582f00f7"
-
 [[units]]
 id = "page:architecture"
 kind = "page"
@@ -76,27 +55,6 @@ reviewerType = "ai"
 reviewedAt = "2026-10-09T08:08:09Z"
 reviewedSourceHash = "sha256:ec88468bbf2a50a96f2365f47035ffbf747d6be85bbedaa558eaf04364a19df7"
 reviewedTranslationHash = "sha256:948a1c144860ef73207a2f250cc8d53f4640bffe2924fd024736941f8a70479c"
-
-[units.translations.zh-CN]
-state = "approved"
-path = "docs/site/content/zh-CN/architecture.md"
-basedOnSourceHash = "sha256:ec88468bbf2a50a96f2365f47035ffbf747d6be85bbedaa558eaf04364a19df7"
-
-[[units.translations.zh-CN.reviews]]
-role = "editorial"
-reviewer = "AIna-Dev"
-reviewerType = "ai"
-reviewedAt = "2026-10-09T15:52:52Z"
-reviewedSourceHash = "sha256:ec88468bbf2a50a96f2365f47035ffbf747d6be85bbedaa558eaf04364a19df7"
-reviewedTranslationHash = "sha256:b7163ba10a3569aa781ddba73cdc6a278d46d68ceaf8afbb76c41829a97c7613"
-
-[[units.translations.zh-CN.reviews]]
-role = "technical"
-reviewer = "AIna-Dev"
-reviewerType = "ai"
-reviewedAt = "2026-10-09T15:52:52Z"
-reviewedSourceHash = "sha256:ec88468bbf2a50a96f2365f47035ffbf747d6be85bbedaa558eaf04364a19df7"
-reviewedTranslationHash = "sha256:b7163ba10a3569aa781ddba73cdc6a278d46d68ceaf8afbb76c41829a97c7613"
 
 [[units]]
 id = "page:brand"
@@ -126,27 +84,6 @@ reviewedAt = "2026-10-09T07:39:27Z"
 reviewedSourceHash = "sha256:7dc4a34669dc538db351ce211014c64ea31d79c00d540badb364bce3c4d620aa"
 reviewedTranslationHash = "sha256:3fde46cfac0791646991bf9d5fff6596f1933a9d73ffc46725e601c89979bcf9"
 
-[units.translations.zh-CN]
-state = "approved"
-path = "docs/site/content/zh-CN/brand.md"
-basedOnSourceHash = "sha256:7dc4a34669dc538db351ce211014c64ea31d79c00d540badb364bce3c4d620aa"
-
-[[units.translations.zh-CN.reviews]]
-role = "editorial"
-reviewer = "AIna-Dev"
-reviewerType = "ai"
-reviewedAt = "2026-10-09T07:39:27Z"
-reviewedSourceHash = "sha256:7dc4a34669dc538db351ce211014c64ea31d79c00d540badb364bce3c4d620aa"
-reviewedTranslationHash = "sha256:a636063919681dc694ff45c4af4f608a5358f14bf86853749d89146f8baeaa49"
-
-[[units.translations.zh-CN.reviews]]
-role = "technical"
-reviewer = "AIna-Dev"
-reviewerType = "ai"
-reviewedAt = "2026-10-09T07:39:27Z"
-reviewedSourceHash = "sha256:7dc4a34669dc538db351ce211014c64ea31d79c00d540badb364bce3c4d620aa"
-reviewedTranslationHash = "sha256:a636063919681dc694ff45c4af4f608a5358f14bf86853749d89146f8baeaa49"
-
 [[units]]
 id = "page:development"
 kind = "page"
@@ -175,75 +112,33 @@ reviewedAt = "2026-11-04T10:34:46Z"
 reviewedSourceHash = "sha256:19248f2c479daf7f75d22f82477357084b9bed11ad7c0af5bf7eb3692814ec73"
 reviewedTranslationHash = "sha256:ac83382d837bd95b22a70569a90cd76be695fd6edc62012eaea0615cd17c81ae"
 
-[units.translations.zh-CN]
-state = "approved"
-path = "docs/site/content/zh-CN/development.md"
-basedOnSourceHash = "sha256:19248f2c479daf7f75d22f82477357084b9bed11ad7c0af5bf7eb3692814ec73"
-
-[[units.translations.zh-CN.reviews]]
-role = "editorial"
-reviewer = "Codex"
-reviewerType = "ai"
-reviewedAt = "2026-11-04T10:34:46Z"
-reviewedSourceHash = "sha256:19248f2c479daf7f75d22f82477357084b9bed11ad7c0af5bf7eb3692814ec73"
-reviewedTranslationHash = "sha256:00d1450aaf67a41ed5c155e044fcb9dc9fea8438d922d80025eec3d7aae2ae69"
-
-[[units.translations.zh-CN.reviews]]
-role = "technical"
-reviewer = "Codex"
-reviewerType = "ai"
-reviewedAt = "2026-11-04T10:34:46Z"
-reviewedSourceHash = "sha256:19248f2c479daf7f75d22f82477357084b9bed11ad7c0af5bf7eb3692814ec73"
-reviewedTranslationHash = "sha256:00d1450aaf67a41ed5c155e044fcb9dc9fea8438d922d80025eec3d7aae2ae69"
-
 [[units]]
 id = "page:documentation"
 kind = "page"
 sourcePath = "docs/site/content/en/documentation.md"
-sourceHash = "sha256:b4d1f228b3280cba13b0dbf9900b3a7ccd8a433862551bbaaa97f155f2cab4cb"
+sourceHash = "sha256:1fdc97e166a6ef08751163c8ee1ccc36aeaf649f68690aea0ad0d6a357bedfb9"
 reviewClass = "technical"
 
 [units.translations.ru]
 state = "approved"
 path = "docs/site/content/ru/documentation.md"
-basedOnSourceHash = "sha256:b4d1f228b3280cba13b0dbf9900b3a7ccd8a433862551bbaaa97f155f2cab4cb"
+basedOnSourceHash = "sha256:1fdc97e166a6ef08751163c8ee1ccc36aeaf649f68690aea0ad0d6a357bedfb9"
 
 [[units.translations.ru.reviews]]
 role = "editorial"
 reviewer = "AIna-Dev"
 reviewerType = "ai"
-reviewedAt = "2026-10-09T15:33:02Z"
-reviewedSourceHash = "sha256:b4d1f228b3280cba13b0dbf9900b3a7ccd8a433862551bbaaa97f155f2cab4cb"
-reviewedTranslationHash = "sha256:92e110f2036bb3eebc9b911aae5dc57925e499b908da9237026c45cf34e26ddf"
+reviewedAt = "2026-12-04T10:10:19Z"
+reviewedSourceHash = "sha256:1fdc97e166a6ef08751163c8ee1ccc36aeaf649f68690aea0ad0d6a357bedfb9"
+reviewedTranslationHash = "sha256:f106328d88e422446ff8a0c901583c0eb48f66eca883325c99eba450288f2964"
 
 [[units.translations.ru.reviews]]
 role = "technical"
 reviewer = "AIna-Dev"
 reviewerType = "ai"
-reviewedAt = "2026-10-09T15:33:02Z"
-reviewedSourceHash = "sha256:b4d1f228b3280cba13b0dbf9900b3a7ccd8a433862551bbaaa97f155f2cab4cb"
-reviewedTranslationHash = "sha256:92e110f2036bb3eebc9b911aae5dc57925e499b908da9237026c45cf34e26ddf"
-
-[units.translations.zh-CN]
-state = "approved"
-path = "docs/site/content/zh-CN/documentation.md"
-basedOnSourceHash = "sha256:b4d1f228b3280cba13b0dbf9900b3a7ccd8a433862551bbaaa97f155f2cab4cb"
-
-[[units.translations.zh-CN.reviews]]
-role = "editorial"
-reviewer = "AIna-Dev"
-reviewerType = "ai"
-reviewedAt = "2026-10-09T15:52:52Z"
-reviewedSourceHash = "sha256:b4d1f228b3280cba13b0dbf9900b3a7ccd8a433862551bbaaa97f155f2cab4cb"
-reviewedTranslationHash = "sha256:912720495e1c9ef67b12de60e8cc84a26700f69b6bf1364be80c883d39bd63d2"
-
-[[units.translations.zh-CN.reviews]]
-role = "technical"
-reviewer = "AIna-Dev"
-reviewerType = "ai"
-reviewedAt = "2026-10-09T15:52:52Z"
-reviewedSourceHash = "sha256:b4d1f228b3280cba13b0dbf9900b3a7ccd8a433862551bbaaa97f155f2cab4cb"
-reviewedTranslationHash = "sha256:912720495e1c9ef67b12de60e8cc84a26700f69b6bf1364be80c883d39bd63d2"
+reviewedAt = "2026-12-04T10:10:19Z"
+reviewedSourceHash = "sha256:1fdc97e166a6ef08751163c8ee1ccc36aeaf649f68690aea0ad0d6a357bedfb9"
+reviewedTranslationHash = "sha256:f106328d88e422446ff8a0c901583c0eb48f66eca883325c99eba450288f2964"
 
 [[units]]
 id = "page:guide"
@@ -273,27 +168,6 @@ reviewedAt = "2026-10-11T00:25:41Z"
 reviewedSourceHash = "sha256:6bfa427ba68b3e962a94977eb9fbf4523993a5b575bbe766de3cf7dbc08118b5"
 reviewedTranslationHash = "sha256:3b913751d7106344f0fc1060e09063500a2afaf4c3e2991d015ad8f21c510255"
 
-[units.translations.zh-CN]
-state = "approved"
-path = "docs/site/content/zh-CN/guide/index.md"
-basedOnSourceHash = "sha256:6bfa427ba68b3e962a94977eb9fbf4523993a5b575bbe766de3cf7dbc08118b5"
-
-[[units.translations.zh-CN.reviews]]
-role = "editorial"
-reviewer = "AIna-Dev"
-reviewerType = "ai"
-reviewedAt = "2026-10-11T00:25:41Z"
-reviewedSourceHash = "sha256:6bfa427ba68b3e962a94977eb9fbf4523993a5b575bbe766de3cf7dbc08118b5"
-reviewedTranslationHash = "sha256:acd77d40789c6ba8f6a85a2ea7c6e32ba37d4c4ca2c46659ce1b74bb472e2cdf"
-
-[[units.translations.zh-CN.reviews]]
-role = "technical"
-reviewer = "AIna-Dev"
-reviewerType = "ai"
-reviewedAt = "2026-10-11T00:25:41Z"
-reviewedSourceHash = "sha256:6bfa427ba68b3e962a94977eb9fbf4523993a5b575bbe766de3cf7dbc08118b5"
-reviewedTranslationHash = "sha256:acd77d40789c6ba8f6a85a2ea7c6e32ba37d4c4ca2c46659ce1b74bb472e2cdf"
-
 [[units]]
 id = "page:guide.cli"
 kind = "page"
@@ -321,27 +195,6 @@ reviewerType = "ai"
 reviewedAt = "2026-11-06T11:56:06.659037Z"
 reviewedSourceHash = "sha256:a25f027ebcdf528f6e3eba195e1f17d6756fcb0e32a394f66f153c87688f11f2"
 reviewedTranslationHash = "sha256:1b76d525c0893e61ae954b6d6806e7463910d27b0898c94456269c914fc38a90"
-
-[units.translations.zh-CN]
-state = "approved"
-path = "docs/site/content/zh-CN/guide/cli.md"
-basedOnSourceHash = "sha256:a25f027ebcdf528f6e3eba195e1f17d6756fcb0e32a394f66f153c87688f11f2"
-
-[[units.translations.zh-CN.reviews]]
-role = "editorial"
-reviewer = "Codex"
-reviewerType = "ai"
-reviewedAt = "2026-11-06T11:56:06.659037Z"
-reviewedSourceHash = "sha256:a25f027ebcdf528f6e3eba195e1f17d6756fcb0e32a394f66f153c87688f11f2"
-reviewedTranslationHash = "sha256:2c5f76ab6e2c21915dfa712f5d1a58f73e92c2d0d4f0411a0e5d256207d3f375"
-
-[[units.translations.zh-CN.reviews]]
-role = "technical"
-reviewer = "Codex"
-reviewerType = "ai"
-reviewedAt = "2026-11-06T11:56:06.659037Z"
-reviewedSourceHash = "sha256:a25f027ebcdf528f6e3eba195e1f17d6756fcb0e32a394f66f153c87688f11f2"
-reviewedTranslationHash = "sha256:2c5f76ab6e2c21915dfa712f5d1a58f73e92c2d0d4f0411a0e5d256207d3f375"
 
 [[units]]
 id = "page:guide.configuration"
@@ -371,27 +224,6 @@ reviewedAt = "2026-11-04T10:34:46Z"
 reviewedSourceHash = "sha256:52c9793fb6a6f85e6083f302e0b22a34bd1721797569a16d93be6b6f3fbd0239"
 reviewedTranslationHash = "sha256:0471f6017cb64c29cc909a45180279e0654d136e42efa60472df3fd79bd3f366"
 
-[units.translations.zh-CN]
-state = "approved"
-path = "docs/site/content/zh-CN/guide/configuration.md"
-basedOnSourceHash = "sha256:52c9793fb6a6f85e6083f302e0b22a34bd1721797569a16d93be6b6f3fbd0239"
-
-[[units.translations.zh-CN.reviews]]
-role = "editorial"
-reviewer = "Codex"
-reviewerType = "ai"
-reviewedAt = "2026-11-04T10:34:46Z"
-reviewedSourceHash = "sha256:52c9793fb6a6f85e6083f302e0b22a34bd1721797569a16d93be6b6f3fbd0239"
-reviewedTranslationHash = "sha256:cabaf623f5e404b51ba805c4fed273efca5f9a57ef80c024570d3a83a819d3a4"
-
-[[units.translations.zh-CN.reviews]]
-role = "technical"
-reviewer = "Codex"
-reviewerType = "ai"
-reviewedAt = "2026-11-04T10:34:46Z"
-reviewedSourceHash = "sha256:52c9793fb6a6f85e6083f302e0b22a34bd1721797569a16d93be6b6f3fbd0239"
-reviewedTranslationHash = "sha256:cabaf623f5e404b51ba805c4fed273efca5f9a57ef80c024570d3a83a819d3a4"
-
 [[units]]
 id = "page:guide.first-deployment"
 kind = "page"
@@ -419,27 +251,6 @@ reviewerType = "ai"
 reviewedAt = "2026-11-04T10:34:46Z"
 reviewedSourceHash = "sha256:fe2ed4b8a7469d32a9e02722dbe306554b06b77157ffef561581a7bd147d0e3f"
 reviewedTranslationHash = "sha256:dbab0586313f6de1b0889f408eca5d760ef9f249b3a858600d7e8ca3936d649f"
-
-[units.translations.zh-CN]
-state = "approved"
-path = "docs/site/content/zh-CN/guide/first-deployment.md"
-basedOnSourceHash = "sha256:fe2ed4b8a7469d32a9e02722dbe306554b06b77157ffef561581a7bd147d0e3f"
-
-[[units.translations.zh-CN.reviews]]
-role = "editorial"
-reviewer = "Codex"
-reviewerType = "ai"
-reviewedAt = "2026-11-04T10:34:46Z"
-reviewedSourceHash = "sha256:fe2ed4b8a7469d32a9e02722dbe306554b06b77157ffef561581a7bd147d0e3f"
-reviewedTranslationHash = "sha256:0ceab2a7c82d7f36fbc74ba4fb1ad1f63512af92965091ba3dc795dfe99d0b3b"
-
-[[units.translations.zh-CN.reviews]]
-role = "technical"
-reviewer = "Codex"
-reviewerType = "ai"
-reviewedAt = "2026-11-04T10:34:46Z"
-reviewedSourceHash = "sha256:fe2ed4b8a7469d32a9e02722dbe306554b06b77157ffef561581a7bd147d0e3f"
-reviewedTranslationHash = "sha256:0ceab2a7c82d7f36fbc74ba4fb1ad1f63512af92965091ba3dc795dfe99d0b3b"
 
 [[units]]
 id = "page:guide.installation"
@@ -469,27 +280,6 @@ reviewedAt = "2026-10-09T15:33:02Z"
 reviewedSourceHash = "sha256:87fa7aad27ce6c92dd508ba53c736c30ae6c33768ddc9e6f5eae796bd4b877e1"
 reviewedTranslationHash = "sha256:f7c6af398f5f8867f6018c68e709adb10800eb7c9354b2907356acd3c7477d5e"
 
-[units.translations.zh-CN]
-state = "approved"
-path = "docs/site/content/zh-CN/guide/installation.md"
-basedOnSourceHash = "sha256:87fa7aad27ce6c92dd508ba53c736c30ae6c33768ddc9e6f5eae796bd4b877e1"
-
-[[units.translations.zh-CN.reviews]]
-role = "editorial"
-reviewer = "AIna-Dev"
-reviewerType = "ai"
-reviewedAt = "2026-10-09T15:52:52Z"
-reviewedSourceHash = "sha256:87fa7aad27ce6c92dd508ba53c736c30ae6c33768ddc9e6f5eae796bd4b877e1"
-reviewedTranslationHash = "sha256:9ef38bbc3584c6ec1eeb0af5c3c6b7265552953419fa9f9694e1fbea7c65cca9"
-
-[[units.translations.zh-CN.reviews]]
-role = "technical"
-reviewer = "AIna-Dev"
-reviewerType = "ai"
-reviewedAt = "2026-10-09T15:52:52Z"
-reviewedSourceHash = "sha256:87fa7aad27ce6c92dd508ba53c736c30ae6c33768ddc9e6f5eae796bd4b877e1"
-reviewedTranslationHash = "sha256:9ef38bbc3584c6ec1eeb0af5c3c6b7265552953419fa9f9694e1fbea7c65cca9"
-
 [[units]]
 id = "page:index"
 kind = "page"
@@ -518,27 +308,6 @@ reviewedAt = "2026-10-09T15:33:02Z"
 reviewedSourceHash = "sha256:fa5be57c593750c35275892739b75cfd0d5c552612574e1c7f2adc8b003d8a87"
 reviewedTranslationHash = "sha256:4ce49a75bc64d174ef56995ad94f8a3524206a56f071e5a541a65681d46ab2a3"
 
-[units.translations.zh-CN]
-state = "approved"
-path = "docs/site/content/zh-CN/index.md"
-basedOnSourceHash = "sha256:fa5be57c593750c35275892739b75cfd0d5c552612574e1c7f2adc8b003d8a87"
-
-[[units.translations.zh-CN.reviews]]
-role = "editorial"
-reviewer = "AIna-Dev"
-reviewerType = "ai"
-reviewedAt = "2026-10-09T15:52:52Z"
-reviewedSourceHash = "sha256:fa5be57c593750c35275892739b75cfd0d5c552612574e1c7f2adc8b003d8a87"
-reviewedTranslationHash = "sha256:cd75cece3bec6830029bb1d70a9fd1c3f2e80f8cb979f98469b8a906e3c20051"
-
-[[units.translations.zh-CN.reviews]]
-role = "technical"
-reviewer = "AIna-Dev"
-reviewerType = "ai"
-reviewedAt = "2026-10-09T15:52:52Z"
-reviewedSourceHash = "sha256:fa5be57c593750c35275892739b75cfd0d5c552612574e1c7f2adc8b003d8a87"
-reviewedTranslationHash = "sha256:cd75cece3bec6830029bb1d70a9fd1c3f2e80f8cb979f98469b8a906e3c20051"
-
 [[units]]
 id = "page:guide.ai-operator"
 kind = "page"
@@ -566,24 +335,3 @@ reviewerType = "ai"
 reviewedAt = "2026-10-10T22:13:12Z"
 reviewedSourceHash = "sha256:b91201da47dbcfc481750e283a1205c07a34345e17fd9d80a64753d7aae04384"
 reviewedTranslationHash = "sha256:4a60cc5892b19f07bf750d2f5022a1dbbb686b5226dbb7153690853bee72f77a"
-
-[units.translations.zh-CN]
-state = "approved"
-path = "docs/site/content/zh-CN/guide/ai-operator.md"
-basedOnSourceHash = "sha256:b91201da47dbcfc481750e283a1205c07a34345e17fd9d80a64753d7aae04384"
-
-[[units.translations.zh-CN.reviews]]
-role = "editorial"
-reviewer = "AIna-Dev"
-reviewerType = "ai"
-reviewedAt = "2026-10-10T22:13:12Z"
-reviewedSourceHash = "sha256:b91201da47dbcfc481750e283a1205c07a34345e17fd9d80a64753d7aae04384"
-reviewedTranslationHash = "sha256:fab998184e22ecfc8f4898357409e24546824fcbc18cb5e7b56b822730621ba5"
-
-[[units.translations.zh-CN.reviews]]
-role = "technical"
-reviewer = "AIna-Dev"
-reviewerType = "ai"
-reviewedAt = "2026-10-10T22:13:12Z"
-reviewedSourceHash = "sha256:b91201da47dbcfc481750e283a1205c07a34345e17fd9d80a64753d7aae04384"
-reviewedTranslationHash = "sha256:fab998184e22ecfc8f4898357409e24546824fcbc18cb5e7b56b822730621ba5"

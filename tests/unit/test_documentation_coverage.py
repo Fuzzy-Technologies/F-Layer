@@ -209,20 +209,19 @@ def test_CopiedMarkdownRoutesAndNonpageSourceReferences(
     assert "blob/develop/pyproject.toml)" in generated
 
 
-@pytest.mark.parametrize("locale", ["ru", "zh-CN"])
 def test_LocaleOverlayLinksRemainSourceReferences(
-    coverageProject: Path, monkeypatch: pytest.MonkeyPatch, locale: str,
+    coverageProject: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Review links must not invent canonical routes for separately rendered locale drafts."""
 
     sourcePath = Track(coverageProject, "docs/i18n/review-snapshot.md", "# Review\n")
     Track(coverageProject, "docs/site/content/en/guide/index.md", "# Guide\n")
-    localePath = f"docs/site/content/{locale}/guide/index.md"
+    localePath = "docs/site/content/ru/guide/index.md"
     Track(coverageProject, localePath, "# Guide\n")
     monkeypatch.setattr(buildApiReference, "PROJECT_ROOT", coverageProject)
     generated = buildApiReference.RewriteRepositoryLinks(
-        f"[English](../site/content/en/guide/index.md#guide) "
-        f"[Draft](../site/content/{locale}/guide/index.md#guide)",
+        "[English](../site/content/en/guide/index.md#guide) "
+        "[Draft](../site/content/ru/guide/index.md#guide)",
         sourcePath, "repository/docs/i18n/review-snapshot.md",
     )
 

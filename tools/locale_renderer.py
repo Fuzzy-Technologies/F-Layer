@@ -46,8 +46,7 @@ def LocalizeConfig(
     config = re.sub(r"(?m)^site_url:.*$", f"site_url: {publicationRoot}/{locale}/", config)
     config = re.sub(r"(?m)^edit_uri:.*$", f"edit_uri: edit/develop/docs/site/content/{locale}/",
                     config)
-    themeLocale = "zh" if locale == "zh-CN" else locale
-    config = re.sub(r"(?m)^  language:.*$", f"  language: {themeLocale}", config)
+    config = re.sub(r"(?m)^  language:.*$", f"  language: {locale}", config)
     lines = config.splitlines()
     inNavigation = False
 
@@ -121,14 +120,8 @@ def RewriteFallbackLinks(
 ) -> str:
     """Map actual authored and repository source targets onto the current locale's routes."""
 
-    localeRoot = translationPath
-
-    while localeRoot.name not in {"ru", "zh-CN"}:
-        localeRoot = localeRoot.parent
-
-        if localeRoot == localeRoot.parent:
-            raise ValueError("Translation source must belong to a configured locale")
-
+    contentRoot = canonicalRoot.parent
+    localeRoot = contentRoot / translationPath.relative_to(contentRoot).parts[0]
     sourceParent = translationPath.parent.relative_to(localeRoot).as_posix()
 
     def Rewrite(match: re.Match[str]) -> str:

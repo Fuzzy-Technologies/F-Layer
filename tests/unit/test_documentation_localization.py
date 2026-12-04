@@ -27,7 +27,7 @@ def GeneratedProjectFixture(tmp_path: Path) -> Path:
             'reason = "Translation registry."\n[[rules]]\npatterns = ["src/*.py"]\n'
             'category = "package"\nreason = "Public API."\n'
         ),
-        "docs/i18n/project.toml": 'reviewerTypes = ["human", "ai"]\n',
+        "docs/i18n/project.toml": 'locales = ["en", "ru"]\nreviewerTypes = ["human", "ai"]\n',
         "docs/guide.md": "# Setup\n\nExplain the supported setup.\n\n## Operation\n\nUse the explicit command.\n",
         "src/flayer/__init__.py": (
             '"""Canonical module description."""\n'
@@ -183,7 +183,7 @@ def test_TrackedCatalogsDoNotConcealNewMissingContracts(generatedProject: Path) 
     translations = generatedLocalization.LoadTranslations(generatedProject, units)
     states = generatedLocalization.TranslationStates(units, translations)
 
-    assert states[unit.identifier] == {"ru": "approved", "zh-CN": "missing"}
+    assert states[unit.identifier] == {"ru": "approved"}
 
     with pytest.raises(ValueError, match="Documentation translation is incomplete"):
         generatedLocalization.RequireComplete(states)
